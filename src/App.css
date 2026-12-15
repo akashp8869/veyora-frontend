@@ -1,0 +1,219 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  padding: 35px;
+  background: white;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  margin: auto;
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: #2563eb;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 20px 0 8px;
+  color: #172554;
+  font-size: 30px;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.microphone {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #eff6ff;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  margin: 35px auto 15px;
+  transition: all 0.3s ease;
+}
+
+.microphone.listening {
+  background: #dbeafe;
+  animation: listeningPulse 1.5s infinite;
+}
+
+.microphone.processing {
+  background: #fef3c7;
+}
+
+.microphone.speaking {
+  background: #dcfce7;
+  animation: speakingPulse 1s infinite;
+}
+
+.status {
+  color: #475569;
+  margin: 20px 0 25px;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.transcript {
+  margin-top: 25px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.transcript h3 {
+  color: #475569;
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.transcript p {
+  color: #334155;
+  line-height: 1.6;
+}
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.record-btn {
+  background: #2563eb;
+}
+
+.stop-btn {
+  background: #dc2626;
+}
+
+.response {
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #eff6ff;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.response h3 {
+  color: #1e40af;
+  margin-top: 0;
+}
+
+.response p {
+  line-height: 1.6;
+  color: #334155;
+  white-space: pre-wrap;
+}
+
+.response audio {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.loader {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  margin: 20px auto;
+  animation: spin 0.8s linear infinite;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.thread-info {
+  margin-top: 18px;
+  color: #16a34a;
+  font-size: 12px;
+}
+
+.footer {
+  margin-top: 30px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes listeningPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes speakingPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 25px 20px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}
